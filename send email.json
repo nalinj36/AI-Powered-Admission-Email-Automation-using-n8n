@@ -1,0 +1,143 @@
+{
+  "name": "send email",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "12GY1Nl_01eCnivqXiBf6q3XgNpvLnVdjRJEE5cuKAbI",
+          "mode": "list",
+          "cachedResultName": "2024-2025",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12GY1Nl_01eCnivqXiBf6q3XgNpvLnVdjRJEE5cuKAbI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1200590406,
+          "mode": "list",
+          "cachedResultName": "Civil",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12GY1Nl_01eCnivqXiBf6q3XgNpvLnVdjRJEE5cuKAbI/edit#gid=1200590406"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e622b4ab-d994-49ee-ada4-f83168c935c3",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "tCm9NZptpNCADNKY",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.1-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.1 Flash Lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are Students joint administrator Your job is to take incoming informatin regarding new administration and gina a nice Summary that will. emailed to the team .the email should be signed off from admission team,\nHeare are, Studerd the information\n\nName of the Student:{{ $json['Name of the Student'] }},\nGender:{{ $json.Gender }},\nCategory(Management):{{ $json['Category(Management/Govt)'] }}\n\n\nPlease output the following parameter\nEmail Subjet.\nEmail Body "
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "859fcced-a00d-4f96-8805-507e7bcbd348",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Bn5PgbpaVA6Ad0rO",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "hustlewitpriya36@gmail.com",
+        "subject": "={{ $json.content.parts[0].text }}",
+        "message": "={{ $json.content.parts[0].text }}",
+        "options": {
+          "appendAttribution": true
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        0
+      ],
+      "id": "b9c381c9-4ea5-471c-8581-60347b1c8079",
+      "name": "Send a message",
+      "webhookId": "8e525e10-aef6-42d3-8815-d94bb989c2a8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "rppIt0D5o8QjhXEx",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "149dba42-2ead-49c0-b28a-49ddd793254b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1fdbf2e87b9817dfb57c55d445a99e0c4ac4589f8ad5a81916e0aaff6ced279f"
+  },
+  "nodeGroups": [],
+  "id": "V0Cwn0M6kqgZ1WAH",
+  "tags": []
+}
