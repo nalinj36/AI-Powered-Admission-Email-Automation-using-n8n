@@ -1,5 +1,4 @@
 # AI-Powered-Admission-Email-Automation-using-n8n
-# AI-Powered Admission Email Automation using n8n
 
 ## About the Project
 
